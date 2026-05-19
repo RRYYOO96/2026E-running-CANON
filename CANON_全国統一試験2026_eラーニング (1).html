@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CANON 全国統一試験2026 eラーニング</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#CC0000;--red2:#FF2200;--dark:#0F0F0F;--white:#FFFFFF;
+  --gray:#F4F4F6;--border:#E2E2E8;
+  --green:#16A34A;--orange:#EA580C;--blue:#2563EB;
+  --card:#FFFFFF;--bg:#F4F4F6;
+}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--dark);min-height:100vh}
+
+/* ===== トップ ===== */
+.hero{background:linear-gradient(135deg,#0F0F0F 0%,#1a0000 50%,#2d0000 100%);color:#fff;padding:2rem 1rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(204,0,0,.15) 0%,transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(255,50,0,.1) 0%,transparent 60%)}
+.hero-inner{position:relative;max-width:700px;margin:0 auto}
+.hero-brand{font-size:32px;font-weight:900;letter-spacing:5px;font-style:italic;color:var(--red);display:block;margin-bottom:.25rem}
+.hero-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:.25rem}
+.hero-sub{font-size:11px;color:rgba(255,255,255,.5)}
+.hero-badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 12px;border-radius:20px;margin-top:.5rem}
+
+/* ===== ナビ ===== */
+.tab-bar{background:#fff;border-bottom:2px solid var(--border);display:flex;max-width:700px;margin:0 auto;overflow-x:auto}
+.tab-btn{flex:1;min-width:80px;padding:12px 8px;border:none;background:none;font-family:inherit;font-size:12px;font-weight:700;color:#888;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap}
+.tab-btn.active{color:var(--red);border-bottom-color:var(--red)}
+.tab-btn:hover:not(.active){color:var(--dark)}
+
+/* ===== ラップ ===== */
+.wrap{max-width:700px;margin:0 auto;padding:1rem}
+.screen{display:none}.screen.active{display:block}
+
+/* ===== カード ===== */
+.card{background:var(--card);border-radius:16px;padding:1.5rem;box-shadow:0 1px 12px rgba(0,0,0,.07);margin-bottom:1rem}
+
+/* ===== ホーム ===== */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem}
+.mode-card{background:#fff;border-radius:14px;padding:1.25rem 1rem;text-align:center;cursor:pointer;border:2px solid var(--border);transition:all .2s;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.mode-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 4px 16px rgba(204,0,0,.12)}
+.mode-icon{font-size:32px;margin-bottom:.5rem}
+.mode-name{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:.25rem}
+.mode-desc{font-size:11px;color:#888;line-height:1.5}
+
+/* 進捗 */
+.progress-section{background:#fff;border-radius:16px;padding:1.25rem;margin-bottom:1rem;box-shadow:0 1px 12px rgba(0,0,0,.07)}
+.progress-title{font-size:13px;font-weight:700;margin-bottom:.75rem;color:var(--dark)}
+.progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.progress-label{font-size:12px;color:#666}
+.progress-val{font-size:12px;font-weight:700;color:var(--red)}
+.progress-bar{height:6px;background:#EEE;border-radius:3px;overflow:hidden;margin-bottom:.75rem}
+.progress-fill{height:6px;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:3px;transition:width .6s ease}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.stat-box{background:var(--gray);border-radius:10px;padding:.75rem;text-align:center}
+.stat-n{font-size:20px;font-weight:900;color:var(--red)}
+.stat-l{font-size:10px;color:#888;margin-top:2px}
+
+/* セクション選択 */
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem}
+.sec-item{padding:.75rem 1rem;border-radius:10px;background:#fff;border:1.5px solid var(--border);cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:.5rem}
+.sec-item:hover,.sec-item.active{border-color:var(--red);background:#FFF5F5}
+.sec-item.active{background:#FFF0F0}
+.sec-icon{font-size:18px;flex-shrink:0}
+.sec-info{flex:1;min-width:0}
+.sec-name{font-size:12px;font-weight:700;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-count{font-size:10px;color:#888}
+
+/* ===== フラッシュカード ===== */
+.fc-wrap{perspective:1000px;margin-bottom:1rem}
+.fc-card{background:#fff;border-radius:20px;padding:2rem 1.5rem;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;box-shadow:0 4px 24px rgba(0,0,0,.1);transition:transform .6s;transform-style:preserve-3d;position:relative}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-front,.fc-back{backface-visibility:hidden;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;border-radius:20px}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(135deg,#0F0F0F,#2d0000);color:#fff}
+.fc-label{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#FFF0F0;color:var(--red);margin-bottom:.75rem}
+.fc-back .fc-label{background:rgba(255,255,255,.15);color:#fff}
+.fc-question{font-size:15px;font-weight:700;line-height:1.7;color:var(--dark)}
+.fc-back .fc-question{font-size:14px;color:#fff;line-height:1.75}
+.fc-hint{font-size:11px;color:#aaa;margin-top:1rem}
+.fc-nav{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.fc-count{font-size:12px;color:#888;font-weight:500}
+.fc-actions{display:flex;gap:.5rem}
+.fc-btn{padding:9px 18px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .15s}
+.fc-btn-ok{background:#F0FFF6;color:var(--green);border:1.5px solid #BBF7D0}
+.fc-btn-ok:hover{background:#DCFCE7}
+.fc-btn-ng{background:#FFF1F1;color:var(--red);border:1.5px solid #FECACA}
+.fc-btn-ng:hover{background:#FFE4E4}
+.fc-btn-next{background:var(--dark);color:#fff}
+.fc-btn-next:hover{background:#333}
+.fc-pbar{height:4px;background:#EEE;border-radius:2px;margin-bottom:1rem}
+.fc-pbar-fill{height:4px;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:2px;transition:width .4s}
+
+/* ===== クイズ ===== */
+.q-pbar{height:6px;background:#EEE;border-radius:3px;margin-bottom:1.1rem}
+.q-pbar-fill{height:6px;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:3px;transition:width .4s}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.q-num{font-size:12px;color:#888;font-weight:500}
+.q-score{font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;background:#FFF0F0;color:var(--red);border:1px solid #FFCCCC}
+.q-type{font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;display:inline-block;margin-bottom:.6rem}
+.type-correct{background:#FFF0F0;color:var(--red);border:1px solid #FFCCCC}
+.type-wrong{background:#FFF3E0;color:var(--orange);border:1px solid #FFCC80}
+.type-which{background:#EEF4FF;color:var(--blue);border:1px solid #BFDBFE}
+.type-how{background:#F0FFF4;color:var(--green);border:1px solid #BBF7D0}
+.item-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--gray);color:#888;border:1px solid var(--border);margin-left:6px;vertical-align:middle}
+.q-text{font-size:15px;font-weight:700;line-height:1.85;margin-bottom:1.1rem;color:var(--dark)}
+.choices{display:grid;gap:8px;margin-bottom:.8rem}
+.cb{width:100%;text-align:left;padding:13px 16px;border-radius:12px;border:1.5px solid var(--border);background:#FAFAFA;color:var(--dark);font-size:14px;cursor:pointer;line-height:1.55;display:flex;gap:10px;align-items:flex-start;transition:all .12s;font-family:inherit}
+.cb:hover:not(:disabled){border-color:var(--red);background:#FFF5F5;transform:translateX(3px)}
+.cb:disabled{cursor:default;transform:none}
+.cb.correct{background:#F0FFF6;border-color:var(--green);color:#14532D}
+.cb.wrong{background:#FFF1F1;border-color:#DC2626;color:#7F1D1D}
+.cb.reveal{background:#F0FFF6;border-color:var(--green);color:#14532D}
+.lbl{font-weight:900;min-width:20px;flex-shrink:0}
+.exp{font-size:13px;line-height:1.8;padding:13px 15px;border-left:4px solid var(--red);background:#FFF8F8;border-radius:0 12px 12px 0;color:#444;margin-bottom:.8rem}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:.25rem}
+.nbtn{padding:10px 22px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .15s}
+.nbtn-back{background:var(--gray);color:#555}.nbtn-back:hover{background:#E5E5EA}
+.nbtn-back:disabled{opacity:.3;cursor:default}
+.nbtn-next{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 3px 12px rgba(204,0,0,.25)}
+.nbtn-next:hover{transform:translateY(-1px)}
+
+/* ===== 結果 ===== */
+.result{text-align:center;padding:1.5rem 0}
+.trophy{font-size:56px;margin-bottom:.5rem}
+.big-score{font-size:72px;font-weight:900;color:var(--red);line-height:1}
+.score-sub{font-size:14px;color:#888;margin:.4rem 0 1.25rem}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.dot{width:11px;height:11px;border-radius:50%;background:#DDD}
+.dot.ok{background:var(--green)}.dot.ng{background:#DC2626}
+.res-msg{font-size:14px;line-height:1.75;background:#FFF5F5;color:#7F1D1D;border-radius:13px;padding:14px 18px;margin-bottom:1.5rem;text-align:left;border:1px solid #FECACA}
+.btn-row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.rbtn{padding:11px 26px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .15s}
+.rbtn-red{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 3px 12px rgba(204,0,0,.25)}
+.rbtn-dark{background:var(--dark);color:#fff}.rbtn-dark:hover{background:#333}
+
+/* ===== 項目一覧 ===== */
+.item-list{display:grid;gap:.5rem}
+.item-row{background:#fff;border-radius:12px;padding:.9rem 1rem;border:1.5px solid var(--border);display:flex;align-items:center;gap:.75rem;cursor:pointer;transition:all .15s}
+.item-row:hover{border-color:var(--red);background:#FFF5F5}
+.item-num{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.item-text{flex:1;font-size:13px;color:var(--dark);line-height:1.5}
+.item-arrow{color:#ccc;font-size:16px}
+
+/* アクションバー */
+.action-bar{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.action-btn{flex:1;min-width:100px;padding:9px 12px;border-radius:10px;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.ab-dl{background:var(--dark);color:#fff}.ab-dl:hover{background:#333}
+.ab-share{background:#fff;color:var(--dark);border:1.5px solid var(--border)}.ab-share:hover{border-color:var(--dark)}
+
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;font-weight:600;opacity:0;transition:opacity .3s;z-index:200;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-brand">Canon</span>
+    <h1 class="hero-title">🎓 全国統一試験2026 eラーニング</h1>
+    <p class="hero-sub">事前公開45項目完全対応 ／ 学習→暗記→テストで完全習得</p>
+    <span class="hero-badge">2026年版</span>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('home')">🏠 ホーム</button>
+  <button class="tab-btn" onclick="switchTab('flashcard')">🃏 暗記カード</button>
+  <button class="tab-btn" onclick="switchTab('quiz')">📝 テスト</button>
+  <button class="tab-btn" onclick="switchTab('items')">📋 出題一覧</button>
+</div>
+
+<div class="wrap">
+
+  <!-- ホーム -->
+  <div class="screen active" id="s-home">
+    <div class="action-bar">
+      <button class="action-btn ab-dl" onclick="downloadApp()">📥 ダウンロード</button>
+      <button class="action-btn ab-share" onclick="shareApp()">🔗 URLをコピー</button>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-title">📊 学習進捗</div>
+      <div class="progress-row">
+        <span class="progress-label">全体進捗</span>
+        <span class="progress-val" id="prog-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-bar" style="width:0%"></div></div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-n" id="stat-total">66</div><div class="stat-l">総問題数</div></div>
+        <div class="stat-box"><div class="stat-n" id="stat-done">0</div><div class="stat-l">解答済み</div></div>
+        <div class="stat-box"><div class="stat-n" id="stat-correct">0</div><div class="stat-l">正解数</div></div>
+      </div>
+    </div>
+
+    <div class="mode-grid">
+      <div class="mode-card" onclick="startFlashcard('all')">
+        <div class="mode-icon">🃏</div>
+        <div class="mode-name">暗記カード</div>
+        <div class="mode-desc">問題を見て答えを考える。覚えた/まだの仕分けができる</div>
+      </div>
+      <div class="mode-card" onclick="startQuiz('all')">
+        <div class="mode-icon">📝</div>
+        <div class="mode-name">4択テスト</div>
+        <div class="mode-desc">4つの選択肢から正解を選ぶ。解説付きで理解を深める</div>
+      </div>
+      <div class="mode-card" onclick="startQuiz('wrong')">
+        <div class="mode-icon">🔁</div>
+        <div class="mode-name">苦手問題のみ</div>
+        <div class="mode-desc">間違えた問題だけをピックアップして集中学習</div>
+      </div>
+      <div class="mode-card" onclick="switchTab('items')">
+        <div class="mode-icon">📋</div>
+        <div class="mode-name">出題範囲一覧</div>
+        <div class="mode-desc">45項目の出題範囲を確認。項目別にテストも可能</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:.5rem;font-size:13px;font-weight:700;color:var(--dark)">セクション別に学習</div>
+    <div class="sec-grid" id="sec-grid-home">
+    <div class="sec-item" onclick="startQuiz('fax')">
+      <span class="sec-icon">📠</span>
+      <div class="sec-info">
+        <div class="sec-name"> FAX</div>
+        <div class="sec-count">7問</div>
+      </div>
+    </div>
+  
+    <div class="sec-item" onclick="startQuiz('product')">
+      <span class="sec-icon">💴</span>
+      <div class="sec-info">
+        <div class="sec-name"> 製品・価格</div>
+        <div class="sec-count">3問</div>
+      </div>
+    </div>
+  
+    <div class="sec-item" onclick="startQuiz('parts')">
+      <span class="sec-icon">⚙️</span>
+      <div class="sec-info">
+        <div class="sec-name"> 重要管理部品</div>
+        <div class="sec-count">5問</div>
+      </div>
+    </div>
+  
+    <div class="sec-item" onclick="startQuiz('machine')">
+      <span class="sec-icon">🖨️</span>
+      <div class="sec-info">
+        <div class="sec-name">️ 機器技術</div>
+        <div class="sec-count">17問</div>
+      </div>
+    </div>
+  
+    <div class="sec-item" onclick="startQuiz('portal')">
+      <span class="sec-icon">🌐</span>
+      <div class="sec-info">
+        <div class="sec-name"> ポータル/ネット</div>
+        <div class="sec-count">12問</div>
+      </div>
+    </div>
+  
+    <div class="sec-item" onclick="startQuiz('sublog')">
+      <span class="sec-icon">📋</span>
+      <div class="sec-info">
+        <div class="sec-name"> サブログ/診断</div>
+        <div class="sec-count">6問</div>
+      </div>
+    </div>
+  
+    <div class="sec-item" onclick="startQuiz('ocm')">
+      <span class="sec-icon">📡</span>
+      <div class="sec-info">
+        <div class="sec-name"> オンラインモニター</div>
+        <div class="sec-count">4問</div>
+      </div>
+    </div>
+  
+    <div class="sec-item" onclick="startQuiz('service')">
+      <span class="sec-icon">🔧</span>
+      <div class="sec-info">
+        <div class="sec-name"> サービス運用</div>
+        <div class="sec-count">5問</div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- 暗記カード -->
+  <div class="screen" id="s-flashcard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+      <button class="nbtn nbtn-back" onclick="switchTab('home')" style="padding:7px 14px;font-size:12px">← 戻る</button>
+      <span style="font-size:12px;color:#888;font-weight:500" id="fc-mode-label">全問題</span>
+    </div>
+    <div class="fc-pbar"><div class="fc-pbar-fill" id="fc-pbar-fill"></div></div>
+    <div class="fc-wrap">
+      <div class="fc-card" id="fc-card" onclick="flipCard()">
+        <div class="fc-front">
+          <span class="fc-label" id="fc-type-label">問題</span>
+          <div class="fc-question" id="fc-question"></div>
+          <div class="fc-hint">タップして答えを確認</div>
+        </div>
+        <div class="fc-back">
+          <span class="fc-label">✅ 正解・解説</span>
+          <div class="fc-question" id="fc-answer"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <span class="fc-count" id="fc-count"></span>
+      <div class="fc-actions" id="fc-actions" style="display:none">
+        <button class="fc-btn fc-btn-ng" onclick="fcJudge(false)">❌ まだ</button>
+        <button class="fc-btn fc-btn-ok" onclick="fcJudge(true)">✅ 覚えた</button>
+      </div>
+      <button class="fc-btn fc-btn-next" id="fc-next-btn" onclick="fcNext()" style="display:none">次へ →</button>
+    </div>
+  </div>
+
+  <!-- クイズ -->
+  <div class="screen" id="s-quiz">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+      <button class="nbtn nbtn-back" onclick="switchTab('home')" style="padding:7px 14px;font-size:12px">← 戻る</button>
+      <span style="font-size:12px;color:#888;font-weight:500" id="q-mode-label">全問題</span>
+    </div>
+    <div class="card" style="padding:1.25rem">
+      <div class="q-pbar"><div class="q-pbar-fill" id="q-pbar"></div></div>
+      <div class="q-meta">
+        <span class="q-num" id="qnum"></span>
+        <span class="q-score" id="spill">スコア: 0</span>
+      </div>
+      <div id="ptag"></div>
+      <div class="q-text" id="qtext"></div>
+      <div class="choices" id="choices"></div>
+      <div class="exp" id="exp" style="display:none"></div>
+      <div class="nav">
+        <button class="nbtn nbtn-back" id="btn-back" onclick="prev()" disabled="">← 戻る</button>
+        <button class="nbtn nbtn-next" id="btn-next" onclick="nextQ()" style="display:none">次の問題 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 結果 -->
+  <div class="screen" id="s-result">
+    <div class="card">
+      <div class="result">
+        <div class="trophy" id="r-trophy">🏆</div>
+        <div class="big-score" id="r-score"></div>
+        <div class="score-sub" id="r-pct"></div>
+        <div class="dots" id="r-dots"></div>
+        <div class="res-msg" id="r-msg"></div>
+        <div class="btn-row">
+          <button class="rbtn rbtn-red" onclick="restart()">もう一度</button>
+          <button class="rbtn" style="background:#F0FFF4;color:var(--green);border:1.5px solid #BBF7D0" onclick="startQuiz('wrong')">苦手のみ</button>
+          <button class="rbtn rbtn-dark" onclick="switchTab('home')">ホームへ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 出題一覧 -->
+  <div class="screen" id="s-items">
+    <div style="margin-bottom:.75rem;font-size:14px;font-weight:700;color:var(--dark)">📋 事前公開問題リスト（45項目）</div>
+    <div style="font-size:12px;color:#888;margin-bottom:.75rem">項目をタップするとその項目のテストを開始できます</div>
+    <div class="item-list" id="item-list"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const T={
+  CORRECT:{label:'✅ 正しいものを選べ',cls:'type-correct'},
+  WRONG:  {label:'❌ 誤っているものを選べ',cls:'type-wrong'},
+  WHICH:  {label:'💡 最も適切なものを選べ',cls:'type-which'},
+  HOW:    {label:'🔧 正しい手順・方法を選べ',cls:'type-how'},
+};
+
+const SECTIONS=[
+  {id:'fax',name:'📠 FAX',count:7},
+  {id:'product',name:'💴 製品・価格',count:3},
+  {id:'parts',name:'⚙️ 重要管理部品',count:5},
+  {id:'machine',name:'🖨️ 機器技術',count:17},
+  {id:'portal',name:'🌐 ポータル/ネット',count:12},
+  {id:'sublog',name:'📋 サブログ/診断',count:6},
+  {id:'ocm',name:'📡 オンラインモニター',count:4},
+  {id:'service',name:'🔧 サービス運用',count:5},
+];
+
+const ITEMS=[
+  '1: FAX通信エラー トラブルシューティング 基本編',
+  '2: もし誤送信が起きてしまったら',
+  '3: 情報収集学習会 テクニカルプロセスレポート',
+  '4: MFP 起動系トラブル 重要管理部品について',
+  '5: imageFORCE C3150F/C3150FQ 価格表',
+  '6: [Windows] アドレス帳を参照/編集できない',
+  '7: [Windows] デバイス情報取得機能/認証機能を使用できない',
+  '8: imageFORCE C5170 光学系の設置',
+  '9: iR-ADV C3935 レジスト制御',
+  '10: iR-ADV C3935 起動系診断故障診断 基本フロー',
+  '11: iR-ADV C5870 プリントプロセス',
+  '12: iR-ADV C5870 レーザースキャナーユニット交換後の処置',
+  '13: iR-ADV C5870 周期的な画像の不具合に関係する部品',
+  '14: iR-ADV C5870 デバッグログ 保存されたファイルの確認',
+  '15: imageFORCE C3150 LEDプリントヘッドユニット交換後の処置',
+  '16: imageFORCE システム V4.2 特殊起動 概要',
+  '17: LBP812Ci エンジンテストプリント',
+  '18: LBP863Ci 高速起動',
+  '19: LBP463i ITBユニット回収トナー制御',
+  '20: LBP463i 環境ヒーターEH-G1',
+  '21: MF656Cdw バージョンアップ 機能概要',
+  '22: MF755CdwⅡ 周期的に発生する画像不良',
+  '23: TM-355シリーズ 不吐検知',
+  '24: TM-355シリーズ EC15-2E23 カッターブレードユニットエラー',
+  '25: サービスサポートツール v5.1.0c',
+  '26: imageFORCE C5100F/6100 差分資料',
+  '27: imageFORCE 共通機能',
+  '28: PROシリーズ LFP PRO Service Tool 使用方法',
+  '29: せいとんファクス アドバンスドボックスをSMBサーバーとして公開',
+  '30: せいとんファクス 転送先の宛先情報を修正する',
+  '31: サーバーレスAnyplace Print プリンターグループ機能',
+  '32: サーバーレスAnyplace Print アドバンスドボックスユーザーの作成',
+  '33: uniFLOW Online Portal Site トラブル時の情報収集',
+  '34: uniFLOW Telnetログ取得ツール',
+  '35: Cloud Connector 初期設置手順書',
+  '36: CE技術入門MFP ファクシミリの概要',
+  '37: iR-ADVC3800/C3900 副走査方向・濃度ムラ',
+  '38: テクニカル問診シート活用のご案内',
+  '39: Windowsの"いろは"2025 SMBファイル共有',
+  '40: G3通信基本手順',
+  '41: ネットアイサーバー接続方式E1',
+  '42: オンラインコンディションモニター 概要',
+  '43: オンラインコンディションモニター 機能一覧',
+  '44: 重要管理部品の運用変更（PT24019B）新運用',
+  '45: 「市場品質フォロー表」公開に関するご案内',
+];
+
+const ALL_QUESTIONS=[
+{sec:'fax',items:'項番1',type:'HOW',q:'FAX通信管理レポートにFAXエラーコード（##）を表示させる正しい設定はどれですか？',ch:['サービスモード＞FAX＞SSSW＞SW01＞bit0を「0」⇒「1」に変更後、メイン電源OFF/ONする','ユーザーモード＞FAX設定＞エラーログ表示をONにする','サービスモード＞FAX＞SSSW＞SW02＞bit7を「1」⇒「0」に変更する','FAX設定メニューで「エラーコード表示あり」を選択する'],ans:0,exp:'サービスモード＞FAX＞SSSW＞SW01＞bit0を「0」⇒「1」に設定後、メイン電源OFF/ONすることでエラーコードが表示されます。bitは左から7→0で、一番右がBit0です。'},
+{sec:'fax',items:'項番1',type:'WRONG',q:'SYSTEM DUMP LISTで確認できる情報について、誤っているものはどれですか？',ch:['総送信枚数（TX）と総受信枚数（RX）が確認できる','V34各スピード時の通信ページ数が確認できる','エラー発生回数（#、##）が確認できる','機械のシリアルナンバーと設置先の住所が確認できる'],ans:3,exp:'SYSTEM DUMP LISTは通信統計情報を確認するものです。機械のシリアルナンバーはシステムデータリストで確認します。設置先住所は含まれません。'},
+{sec:'fax',items:'項番2',type:'CORRECT',q:'FAX誤送信発生時の初動対応として正しいものはどれですか？',ch:['まず機器の電源を切り、証拠保全を優先する','誤送信発生時には初動の情報収集が最重要で、必要なデータを素早く収集する','すぐに相手先に電話して文書の破棄を依頼する','サービスセンターに連絡して機器の修理を依頼する'],ans:1,exp:'誤送信発生時には「初動の情報収集が重要」です。通信管理レポート・送受信番号・FAX通信録音データ・サブログなど必要データを素早く収集することが解決の鍵です。'},
+{sec:'fax',items:'項番2',type:'WRONG',q:'誤送信発生時の必要データについて誤っているものはどれですか？',ch:['③FAX通信録音データはプロトコルエラー・ノイズ・瞬断の確認に使用する','④サブログは操作履歴確認・MFPコントローラーの挙動確認に使用する','NTTの発信履歴は個人情報のためお客様からNTTに問い合わせてもらう','⑤ワンタッチ/短縮/宛先表リストはFAX・回線設定の確認に使用する'],ans:3,exp:'⑤ワンタッチ/短縮/宛先表リストは「登録番号の確認」に使用します。FAX・回線設定の確認は⑥ユーザーデータリスト（ファクス）です。'},
+{sec:'fax',items:'項番36',type:'CORRECT',q:'ファクシミリとEメールの送信方式の違いについて正しいものはどれですか？',ch:['ファクシミリもEメールもデジタルデータに変換してインターネット経由で送信する','ファクシミリは文書を音声データに変換してアナログ回線に乗せて送信し、Eメールはデータに変換してインターネット経由で送信する','ファクシミリはインターネット経由、Eメールはアナログ回線を使用する','ファクシミリとEメールのセキュリティレベルは同等である'],ans:1,exp:'ファクシミリは文書を音声データに変換してアナログ回線で送信（封筒で送るイメージ）。Eメールはデータに変換してインターネット経由（ハガキで送るイメージ）。セキュリティはFAXの方が高いとされます。'},
+{sec:'fax',items:'項番40',type:'CORRECT',q:'G3ファクシミリの通信方式について正しいものはどれですか？',ch:['G3ファクシミリは専用データ回線を使用する','G3ファクシミリは公衆電話回線を使用し、ITU-T勧告（Tシリーズ）で標準化されている','G3ファクシミリは現在G4に置き換えられほとんど使用されていない','G3ファクシミリはインターネット経由での送信が基本'],ans:1,exp:'G3ファクシミリは公衆電話回線を使用し、ITU-T（国際電気通信連合）のTシリーズ勧告により標準化されています。現在ほとんどのFAXがG3FAXに対応しています。'},
+{sec:'fax',items:'項番40',type:'WRONG',q:'MFPにおけるファクシミリの構成について誤っているものはどれですか？',ch:['G3FAX制御回路基板で符号化・復号化を行う','MODEMで変調・復調を行う','NCUとスピーカーが含まれる','iR-ADVC5800シリーズではG3FAX制御回路基板とMODEMは別々の基板で構成されている'],ans:3,exp:'iR-ADVC5800シリーズでは「G3FAX制御回路基板とMODEMが1枚の基板」になっています。NCUとスピーカーはFAXユニットに含まれます。'},
+{sec:'product',items:'項番5',type:'WRONG',q:'imageFORCE C3150Fの仕様について誤っているものはどれですか？',ch:['連続出力速度はカラー・モノクロともに50枚/分','ADF機能は両面同時読み取りに対応している','SSD暗号化機能は標準装備されている','無線LAN機能は標準装備されている'],ans:3,exp:'imageFORCE C3150Fの無線LANはオプション扱いです。SSD暗号化・PDFダイレクトプリント・ウェブブラウザーなどは標準装備です。'},
+{sec:'product',items:'項番5',type:'CORRECT',q:'imageFORCE C3150FとC3150FQの違いについて正しいものはどれですか？',ch:['C3150FとC3150FQは全く同じ仕様','C3150Fは商品コード7199C002でSEND機能がPDF/XPS対応、C3150FQは7199C001でSEND機能がJPEG/TIFF対応','C3150FQの方が価格が安い','C3150FはFAX機能なし、C3150FQはFAX機能ありの違いがある'],ans:1,exp:'C3150F（7199C002、3,080,000円）はSEND機能がPDF/XPS対応。C3150FQ（7199C001、3,140,000円）はSEND機能がJPEG/TIFF対応です。'},
+{sec:'product',items:'項番26-27',type:'WHICH',q:'imageFORCE C5100F/6100シリーズの差分情報を確認する正しい対応はどれですか？',ch:['iR-ADV C5800F/6800シリーズのサービスマニュアルをそのまま使用する','差分資料（P.17,47,48）とimageFORCE共通機能（P.11）を確認する','キヤノンの製品カタログで仕様を比較する','実機で直接確認すれば差分資料は不要'],ans:1,exp:'imageFORCE C5100F/6100シリーズの差分は「差分資料（P.17,47,48）」と「imageFORCE共通機能（P.11）」で確認します。'},
+{sec:'parts',items:'項番4',type:'WRONG',q:'重要管理部品の種類について誤っているものはどれですか？',ch:['①カウンタ基板','②シリアルナンバー（ECO-ID）基板','③Flash基板（部品番号公開済み・承認解除不要）','④メモリーモジュール（RAM）'],ans:3,exp:'重要管理部品は①カウンタ基板②シリアルナンバー（ECO-ID）基板③Flash基板④トナーボトルロックアームなど特殊部品の4種類です。メモリーモジュールは含まれません。'},
+{sec:'parts',items:'項番4',type:'CORRECT',q:'重要管理部品関連エラーが発生した場合の正しい対応はどれですか？',ch:['担当サービスエンジニアが独自に判断して修理する','品質コンタクトセンターへ連絡する','ユーザーに電源の再投入を依頼して様子を見る','販売店に連絡して部品交換を依頼する'],ans:1,exp:'重要管理部品関連エラー（E246-××××、E247-××××、E350-××××、E354-××××、E355-××××）が発生した場合は必ず品質コンタクトセンターへ連絡します。'},
+{sec:'parts',items:'項番4',type:'WRONG',q:'基板交換時の重要管理部品取り扱いについて誤っているものはどれですか？',ch:['移植禁止（中古基板の使用は禁止）','Flash基板交換時はFlash基板のフォーマットが必要（第3世代以降）','Flash基板交換時はセーフモード（2+8起動）からSSTやUSBメモリでシステムソフトウェアをインストール','コントローラ系の基板を先に交換した場合は元に戻してから作業する'],ans:1,exp:'Flash基板交換時は「Flash基板のフォーマットは必要ありません」。これは非常に重要なポイントです。セーフモード（2+8起動）からSSTやUSBメモリを使用してシステムソフトウェアをインストールします。'},
+{sec:'parts',items:'項番4',type:'HOW',q:'DC-CON・R-CONなどコントローラ系基板交換時の正しい手順はどれですか？',ch:['①交換→②バックアップ（DSRAMBUP）→③動作確認','①DSRAMBUP・RSRAMBUPでバックアップ→②COPIER＞FUNCTION＞CLEARを試す→③交換時はリストア前に動作確認を推奨','①CLEAR実行→②交換→③DSRAMBUP→④動作確認','①動作確認→②DSRAMBUP→③交換→④リストア'],ans:1,exp:'コントローラ系基板交換の正しい手順：①DSRAMBUP・RSRAMBUPでバックアップ→②COPIER＞FUNCTION＞CLEARを試す→③交換時はリストア前に動作確認を推奨。この順番が重要で、交換前のバックアップが必須です。'},
+{sec:'parts',items:'項番44',type:'CORRECT',q:'重要管理部品の新運用（PT24019B）においてFlash・DCON・ECNT基板の正しい扱いはどれですか？',ch:['すべての基板で引き続き出庫承認が必要','部品番号を公開し、出庫承認を不要とする','カテゴリAに昇格し、FRUセンター経由での返却が必要','すべての出庫を停止する'],ans:1,exp:'新運用（PT24019B）：Flash、DCON、ECNT基板は「部品番号を公開し承認不要」とします。部品を投入した本体機器の管理と交換部品の回収は引き続き必要です。'},
+{sec:'parts',items:'項番44',type:'WRONG',q:'重要管理部品カテゴリの分類について誤っているものはどれですか？',ch:['カテゴリA：ECO-ID基板（FRUセンター→キヤノンINC返却）','カテゴリB：DCON基板・ECNT基板等（FRUセンター廃却）','カテゴリC：シリアルナンバー/Soft-ID基板（FRUセンター→キヤノンINC返却）','カテゴリD：ECO-ID基板とFlash基板（FRUセンター→キヤノンINC返却）'],ans:3,exp:'カテゴリD＝Flash基板・カウンタ基板・消耗品互換部品等（FRUセンター廃却）です。ECO-ID基板はカテゴリAです。'},
+// ===== 過去問傾向反映：具体的数値・注意書き・手順を強化 =====
+{sec:'machine',items:'項番8',type:'HOW',q:'imageFORCE C5170シリーズの光学系の設置において正しい手順はどれですか？',ch:['DADF-E1標準搭載機は手順1〜9、DADF-F1標準搭載機は手順3〜6,8を実施する','すべての機種で同一の手順1〜9を実施する','DADF-F1標準搭載機は手順1〜9、DADF-E1標準搭載機は手順3〜6,8を実施する','機種に関係なく手順1〜5のみ実施する'],ans:0,exp:'光学系の設置はADFの種類で手順が異なります。DADF-E1標準搭載機は手順1〜9を実施、DADF-F1標準搭載機は手順3〜6,8を実施します。'},
+{sec:'machine',items:'項番8',type:'WRONG',q:'光学系の設置時の確認基準について誤っているものはどれですか？',ch:['ADFを閉じた状態で白板と指標に隙間がないこと（目安として0.3mm以下）を確認する','白板が指標に乗り上げていると読み取り不良が発生する恐れがある','ヒンジ部のシート部材はADFを最大開口角度（90度）に開いた状態で引き抜く','白板と指標の隙間が0.3mmを超えても調整は不要で次の手順に進んで良い'],ans:3,exp:'白板と指標の隙間は「0.3mm以下であること」が確認基準です。0.3mmを超える場合は調整（手順7を実施）が必要です。白板が指標に乗り上げていると読み取り不良が発生する恐れがあります。'},
+{sec:'machine',items:'項番9',type:'CORRECT',q:'iR-ADV C3935シリーズのレジスト制御の目的として正しいものはどれですか？',ch:['用紙の給紙速度を上げてプリント速度を向上させること','用紙の斜行を補正し画像の先端と用紙の先端を合わせること','用紙サイズを自動検知して適切なトレイから給紙すること','用紙の厚さを検知して定着温度を調整すること'],ans:1,exp:'レジスト制御の目的は「用紙の斜行を補正し、画像の先端と用紙の先端を合わせること」です。斜行補正後はノンストップレジ制御またはストップレジ制御を使い分けます。'},
+{sec:'machine',items:'項番9',type:'WRONG',q:'ノンストップレジ制御について誤っているものはどれですか？',ch:['搬送速度を加速または減速し、画像先端に用紙先端を合わせる制御','レジ位置で用紙を一旦停止しないため紙間を詰めることが可能で生産性を向上させる','ノンストップレジ制御の最大補正距離よりも用紙が遅延した場合は0190ジャムとなる','ノンストップレジ制御の最小補正距離よりも用紙が早着した場合は0190ジャムとなる'],ans:3,exp:'ノンストップレジ制御の最小補正距離よりも用紙が早着した場合は「ストップレジ制御を行う」のが正しい動作です。0190ジャムとなるのは最大補正距離よりも用紙が遅延した場合です。'},
+{sec:'machine',items:'項番10',type:'HOW',q:'起動系診断フローで操作部主電源LEDが点滅しコントローラー基板のLED4・9・21が全て点滅している場合の正しい対応はどれですか？',ch:['電源部チェックフローを実施する','主電源をOFFにしてFlash基板を取り外し、再度主電源をONする','操作部ユニットを交換する','メインコントローラー基板を交換する'],ans:1,exp:'操作部主電源LEDが点滅し、コントローラー基板のLED4・9・21が全て点滅している場合は「主電源をOFFしてFlash基板を取り外し、再度主電源をONする」が正しい対応です。'},
+{sec:'machine',items:'項番11',type:'CORRECT',q:'iR-ADV C5870シリーズのプリントプロセスで「二次転写」の処理内容として正しいものはどれですか？',ch:['ITBの裏面からプラス電荷を印加し、感光ドラム表面のトナーをITBに転写する','二次転写外ローラーにプラス電荷を印加することでITB上のトナーを用紙に転写する','クリーニングブレードで、ITBに付着した残留トナーを除去する','前露光LEDユニットで、残留電荷の除去を行う'],ans:1,exp:'二次転写（No.5）は「二次転写外ローラーにプラス電荷を印加することでITB上のトナーを用紙に転写する」処理です。一次転写（No.4）はITBの裏面からプラス電荷を印加して感光ドラム表面のトナーをITBに転写します。'},
+{sec:'machine',items:'項番11',type:'HOW',q:'iR-ADV C5870シリーズのプリントプロセスの正しい流れはどれですか？',ch:['①給紙→②現像→③レーザー露光→④一次転写→⑤定着→⑥排紙','①一次帯電→②レーザー露光→③現像→④一次転写→⑤二次転写→⑥分離→⑦定着→⑧排紙','①レーザー露光→②一次帯電→③現像→④転写→⑤定着→⑥排紙','①一次帯電→②現像→③露光→④転写→⑤定着→⑥排紙'],ans:1,exp:'プリントプロセス：①一次帯電（感光ドラムをマイナス電位に帯電）→②レーザー露光（静電潜像形成）→③現像（トナーを付着）→④一次転写（ITBへ）→⑤二次転写（用紙へ）→⑥分離→⑦定着→⑧排紙'},
+{sec:'machine',items:'項番12',type:'HOW',q:'iR-ADV C5870シリーズのレーザースキャナーユニット交換後の正しい調整手順はどれですか？',ch:['①濃度ムラ補正→②自動色ずれ補正→③プロセス間補正','①自動階調補正（フル補正）→②プロセス間の主走査色ずれ補正（COPIER＞FUNCTION＞LASER＞H-PS-ADJ）→③自動色ずれ補正→④濃度ムラ補正','①交換直後に電源ONするだけで自動補正が実行される','①プロセス間補正→②自動階調補正→③濃度ムラ補正→④自動色ずれ補正'],ans:1,exp:'レーザースキャナーユニット交換後の調整手順：①自動階調補正（設定/登録＞調整/メンテナンス＞画質調整＞自動階調補正）→②COPIER＞FUNCTION＞LASER＞H-PS-ADJでプロセス間補正→③自動色ずれ補正→④濃度ムラ補正。この順番が重要です。'},
+{sec:'machine',items:'項番13',type:'WRONG',q:'iR-ADV C5870の周期的な画像不具合に関係する部品の周期について誤っているものはどれですか？',ch:['感光ドラム：約94mm','一次帯電ローラー：約40mm','現像シリンダー（画像周期）：約32mm','定着フィルム：約62mm'],ans:3,exp:'定着フィルムの周期は約75mmです。62mmは二次転写外ローラーの周期です。現像シリンダーは円周が約57mmですが周速差があるため画像周期は32mmとなります。'},
+{sec:'machine',items:'項番13',type:'WRONG',q:'周期的な画像不具合の部品と周期の組み合わせで誤っているものはどれですか？',ch:['一次転写ローラー：約25mm','現像シリンダー（外周）：約57mm','感光ドラム：約94mm','一次帯電ローラー：約62mm'],ans:3,exp:'一次帯電ローラーの周期は約40mmです。約62mmは二次転写外ローラーの周期です。プロセス速度や環境による画像の伸び縮みで、円周（外周）と画像不良の周期が異なる場合があります。'},
+{sec:'machine',items:'項番14',type:'CORRECT',q:'iR-ADV C5870のデバッグログで保存されたファイルを確認する際の正しい説明はどれですか？',ch:['デバッグログは自動的にサーバーにアップロードされる','ファイルはUSBメモリまたはSSTで回収し、ファイル名の構成やLOGLIST.TXTで内容を確認する','デバッグログはユーザーモードから直接閲覧できる','ログファイルは暗号化されているため専用ツールなしには確認できない'],ans:1,exp:'保存されたデバッグログファイルはUSBメモリまたはSSTで回収し、ファイル名（日時・シリアルNo.・ファームVer・識別子）やLOGLIST.TXTでどのログが格納されているか確認します。'},
+{sec:'machine',items:'項番15',type:'CORRECT',q:'imageFORCE C3150のLEDプリントヘッドユニット交換後のテストページに白スジが出た場合の正しい対応はどれですか？',ch:['LEDプリントヘッドユニットを再交換する','LEDレンズを清掃する','自動色ずれ補正を実施する','感光ドラムを交換する'],ans:1,exp:'LEDプリントヘッドユニット交換後にテストページに白スジが出る場合は注意書きに従い「LEDレンズを清掃する」手順でLEDプリントヘッドユニットを清掃します。'},
+{sec:'machine',items:'項番15',type:'HOW',q:'imageFORCE C3150のLEDプリントヘッドユニット交換後の正しい調整手順はどれですか？',ch:['①自動色ずれ補正→②自動階調補正→③濃度ムラ補正','①自動階調補正（フル補正）→②自動色ずれ補正→③濃度ムラ補正（スキャナーによる補正＞フル補正）','①濃度ムラ補正→②自動階調補正→③自動色ずれ補正','①交換後に電源ONするだけで自動的に補正が完了する'],ans:1,exp:'LEDプリントヘッドユニット交換後の調整手順：①自動階調補正（設定/登録＞調整/メンテナンス＞画質調整＞自動階調補正＞フル補正）→②自動色ずれ補正→③濃度ムラ補正（設定/登録＞調整/メンテナンス＞画質調整＞濃度ムラ補正＞スキャナーによる補正＞フル補正）'},
+{sec:'machine',items:'項番16',type:'CORRECT',q:'imageFORCEシステム V4.2のダウンロードモードの用途として正しいものはどれですか？',ch:['本機のIPアドレスが規定のものに変わり、作業用PC等を接続するためのモード','ファームウェアを本機にダウンロードする際に利用するモード','発生している不具合が、メインコントローラーが否かを識別するためのモード','MEAPアプリケーションを起動せずに本機を起動させるモード'],ans:1,exp:'ダウンロードモードは「ファームウェアを本機にダウンロードする際に利用するモード」です。他にも本体内ストレージを初期化するなどの処置も可能です。固定IPモードは作業用PC接続のためのモードです。'},
+{sec:'machine',items:'項番17',type:'WRONG',q:'LBP812Ciシリーズのエンジンテストプリントについて誤っているものはどれですか？',ch:['エンジンテストプリントはDCコントローラーのみを使用して実行できる','片面プリントの場合は前ドアユニットを4回連続で開閉する','両面プリントの場合は前ドアユニットを5回以上連続で開閉する','前の開閉から3秒以内に次の開閉を行う必要がある'],ans:3,exp:'前の開閉から次の開閉までは「1.5秒以内」に行う必要があります（3秒以内ではありません）。片面プリントは4回、両面プリントは5回以上の開閉で実行されます。この数値は頻出です。'},
+{sec:'machine',items:'項番18',type:'WRONG',q:'LBP863Ciシリーズの高速起動を行わない条件について誤っているものはどれですか？',ch:['本製品の電源を切ってから8時間以上経過して起動する場合','高速起動してから110時間以上経過した場合','本製品の電源を切ってから約20秒以内に電源を入れなおした場合','ジャム状態で電源OFF/ONした場合は必ず高速起動を行う'],ans:3,exp:'ジャム状態で電源OFF/ONされた場合は「高速起動を行わない」条件の1つです。高速起動を行わない「その他」の条件には①電源を切ってから8時間以上経過②110時間以上経過③約20秒以内に電源入れなおし④リモートUIから電源を切った次回⑤エラー状態でOFF/ON⑥サービスモード画面に遷移した次回など多数あります。'},
+{sec:'machine',items:'項番18',type:'CORRECT',q:'LBP863Ciシリーズの高速起動ON設定時に主電源スイッチがOFFの状態でも通電されている基板はどれですか？',ch:['低圧電源基板のみ通電されている','メインコントローラー基板のみ通電されている','低圧電源基板とメインコントローラー基板の両方が通電されている','どちらの基板も通電されていない'],ans:2,exp:'高速起動ON設定時は主電源スイッチがOFFの状態でも「低圧電源基板とメインコントローラー基板の両方」に通電されています。そのため、これらの基板に触れる可能性のある作業は必ず電源プラグを抜く必要があります。'},
+{sec:'machine',items:'項番19',type:'CORRECT',q:'LBP463iシリーズのITBユニット回収トナー制御について正しいものはどれですか？',ch:['ITB表面の残留トナーはレーザーで除去される','ITBユニット内に回収トナー機構があり、ITB表面の残留トナーはクリーニングブレードで掻き落とされ、トナー搬送スクリューにより回収トナー容器に回収される','回収トナーは自動的に再利用される','ITBクリーナーはITB回収トナーニアフルセンサーがなく目視で確認する'],ans:1,exp:'ITBユニット内には回収トナー機構があり、クリーニングブレードで掻き落とされたトナーがトナー搬送スクリューにより回収トナー容器に回収されます。ITB回収トナーニアフルセンサー（PS817）も装備されています。'},
+{sec:'machine',items:'項番20',type:'WRONG',q:'LBP463iシリーズの環境ヒーターEH-G1の設置について誤っているものはどれですか？',ch:['設置作業前に本体の主電源をOFFし、電源プラグをコンセントから抜く','設置作業は本体をペーパーフィーダーに載せる前に行う','機内結露防止目的の場合は本体から最も遠い段のペーパーフィーダーに設置する','主電源をOFFする場合は①主電源スイッチをOFF→②操作部の全ての点滅が消えるまで待つ'],ans:2,exp:'機内結露防止目的の場合は「本体に近い段のペーパーフィーダーに設置」することで本体内結露防止が有効です。最も遠い段ではなく最も近い段が正解です。'},
+{sec:'machine',items:'項番21',type:'CORRECT',q:'MF656Cdwシリーズのバージョンアップ方法として正しいものを全て含んでいるのはどれですか？',ch:['USTのみ対応','UST・インターネット・USBメモリ・基板交換・Local CDSの5つの方法がある','インターネットとUSBメモリのみ対応','サービスモードからのみバージョンアップ可能'],ans:1,exp:'MF656Cdwシリーズのバージョンアップ方法：①USTを使ったバージョンアップ②インターネットを経由したバージョンアップ③USBメモリを使ったバージョンアップ④基板を交換してのバージョンアップ⑤Local CDSを使ったバージョンアップ、の5つがあります。'},
+{sec:'machine',items:'項番22',type:'WRONG',q:'MF755CdwⅡシリーズの周期的に発生する画像不良に関係する部品の周期について誤っているものはどれですか？',ch:['感光ドラム：約94mm','一次帯電ローラー：約40mm','現像シリンダー：実際の画像周期は円周（約57mm）と一致する','一次転写ローラー：約25mm'],ans:2,exp:'現像シリンダーは円周（外周）が約57mmですが、周速差があるため「画像周期は32mm」となります。円周と画像周期は一致しません。プロセス速度や環境により画像の伸び縮みで実際の周期が異なる場合があります。'},
+{sec:'machine',items:'項番23',type:'WHICH',q:'TM-355シリーズの不吐検知について最も適切な説明はどれですか？',ch:['不吐検知は用紙のジャムを検知する機能','インクノズルの目詰まりなどによるインクの不吐出を検知する機能で、検知後は回復動作（クリーニング等）が実行される','不吐検知は印刷速度を制御するためのセンサー','不吐検知はユーザーが手動で実行する機能'],ans:1,exp:'TM-355シリーズの不吐検知はインクノズルの目詰まりなどによる「インクの不吐出」を検知する機能です。検知後は回復動作（クリーニング等）が実行されます。'},
+{sec:'machine',items:'項番24',type:'WHICH',q:'TM-355シリーズのエラーコードEC15-2E23について最も適切な説明はどれですか？',ch:['インクヘッドユニットのエラー','カッターブレードユニットエラー','レーザースキャナーユニットのエラー','通信エラー'],ans:1,exp:'TM-355シリーズのエラーコードEC15-2E23は「カッターブレードユニットエラー」です。'},
+{sec:'portal',items:'項番6',type:'WHICH',q:'[Windows] アドレス帳を参照/編集できない場合の主な原因として最も適切なものはどれですか？',ch:['OSのバージョンが古い','ドライバーの設定・デバイスの状態・接続状況・デバイス名の長さに問題がある','アドレス帳のデータが壊れている','ネットワーク帯域が不足している'],ans:1,exp:'Windowsでアドレス帳を参照/編集できない場合は「デバイスの状態・接続状況・またはデバイス名の長さ」に問題があることが考えられます。'},
+{sec:'portal',items:'項番7',type:'HOW',q:'プリントサーバー環境でデバイス情報取得機能を有効にする正しい方法はどれですか？',ch:['プリントサーバーの管理画面で「デバイス情報取得」を有効化する','ドライバーのインストーラーを使用して「Canon Driver Information Assist Service」をサーバーコンピューターにインストールする','クライアントPCに追加ソフトウェアをインストールする','ファイアウォールの例外設定でプリンタードライバーを許可する'],ans:1,exp:'プリントサーバー環境では「Canon Driver Information Assist Service」をサーバーコンピューターにインストールすることで、デバイス情報取得機能が有効になります。'},
+{sec:'portal',items:'項番29-30',type:'HOW',q:'せいとんファクスでアドバンスドボックスへの受信FAX転送を設定する正しいアプローチはどれですか？',ch:['ユーザーモードから直接設定できる','せいとんファクス管理者マニュアルの転送設定（P.19-28）と、アドバンスドボックスをSMBサーバーとして公開する設定（P.54-58）の両方を行う','転送設定はデフォルトで有効になっているため設定不要','アドバンスドボックスへの転送はせいとんファクスでは対応していない'],ans:1,exp:'せいとんファクスでアドバンスドボックスへ転送するには①転送設定（P.19-28）と②アドバンスドボックスをSMBサーバーとして公開（P.54-58）の両方の設定が必要です。'},
+{sec:'portal',items:'項番31',type:'CORRECT',q:'サーバーレスAnyplace Print for MEAP ADVANCEのプリンターグループ機能について正しいものはどれですか？',ch:['プリンターグループ機能は1台のMFPのみに対応した機能','複数のMFPをグループ化して管理・運用でき、グループ単位での印刷先指定とプリンターキューの設定が可能','プリンターグループ機能はLAN接続のみに対応','プリンターグループ機能はimageFORCEシリーズ専用'],ans:1,exp:'プリンターグループ機能（P.76-77）は複数のMFPをグループ化して管理・運用できる機能です。グループ単位での印刷先指定とプリンターキューの設定が可能です。'},
+{sec:'portal',items:'項番39',type:'WRONG',q:'Windowsの「いろは」2025 SMBファイル共有のNTFSアクセス許可について誤っているものはどれですか？',ch:['NTFSアクセス許可は「高度なアクセス許可」と「基本のアクセス許可」の2種類に分類される','通常の設定では基本のアクセス許可を利用すれば良い','「書き込み」アクセス許可では削除も可能である','「フルコントロール」ではファイル・フォルダー共にすべての操作が可能'],ans:2,exp:'「書き込み」アクセス許可の許可される操作は「追加/変更」のみで、削除はできません。削除が可能なのは「変更」以上のアクセス許可レベルです。'},
+{sec:'portal',items:'項番39',type:'CORRECT',q:'SMBファイル共有の運用ポイントとして正しいものはどれですか？',ch:['共有アクセス許可は「読み取り」を設定し、NTFSアクセス許可でフルコントロールを付与する','共有アクセス許可は「フルコントロール許可」を設定し、NTFSアクセス許可でユーザーに付与したいアクセス許可を設定する','"アクセス拒否"を積極的に使用してセキュリティを高める','アクセス許可は必ずグループに設定してユーザー管理を簡略化する'],ans:1,exp:'SMBファイル共有の運用ポイント：①共有アクセス許可は「フルコントロール許可」②NTFSアクセス許可で「ユーザーに付与したいアクセス許可」を設定③アクセス拒否は使用しない④アクセス許可はユーザーアカウントに設定'},
+{sec:'portal',items:'項番41',type:'CORRECT',q:'ネットアイサーバー接続方式E1について正しいものはどれですか？',ch:['接続方式E1はeRDS接続を前提とする','接続方式E1はCloud Connection Agent（CCA）接続を前提とし、次期ファームへのCCA通信仕様変更（MQTT通信廃止・amazonaws FQDNの廃止）が含まれる','接続方式E1は2025年以前に発売の全MFPに対応','eRDS接続中の既存機においてもCCA接続変更は必須'],ans:1,exp:'ネットアイサーバー接続方式E1はCCA接続を前提とし、次期ファームにCCA通信仕様変更（①MQTT通信の廃止②amazonaws FQDNの廃止）が含まれます。eRDS接続中の既存機はCCA接続変更必須ではありません。'},
+{sec:'portal',items:'項番35',type:'HOW',q:'Cloud Connectorの初期設置を行う場合の正しい参照先はどれですか？',ch:['Cloud Connectorのユーザーズガイド','Cloud Connector設置手順書（P.17-19）初期設置手順書','キヤノンのホームページのよくあるご質問','MFPの設置マニュアル'],ans:1,exp:'Cloud Connectorの初期設置は「Cloud Connector設置手順書（P.17-19）初期設置手順書」を参照して実施します。'},
+{sec:'portal',items:'項番33',type:'WHICH',q:'uniFLOW Online Portal Siteでトラブルが発生した場合の情報収集方法として最も適切なのはどれですか？',ch:['販売店に直接連絡して対応を依頼する','uniFLOWトラブル時の情報収集（P.22）の手順に従って必要な情報を収集する','MFPの電源を入れ直すだけで解決することが多い','OSを再インストールして環境をリセットする'],ans:1,exp:'uniFLOW Online Portal Siteでトラブルが発生した場合は「uniFLOWトラブル時の情報収集（P.22）」の手順に従って必要な情報を収集します。'},
+{sec:'portal',items:'項番32',type:'WHICH',q:'サーバーレスAnyplace PrintでアドバンスドボックスユーザーをV作成する手順の参照先として正しいのはどれですか？',ch:['imageFORCEのサービスマニュアル','サーバーレスAnyplace Print設置手順書（P.34-37）アドバンスドボックスユーザーの作成','キヤノンのホームページのFAQページ','MFPのユーザーズガイド'],ans:1,exp:'アドバンスドボックスユーザーの作成手順は「サーバーレスAnyplace Print for MEAP ADVANCE設置手順書（P.34-37）」を参照します。'},
+{sec:'portal',items:'項番30',type:'WHICH',q:'せいとんファクスでアドバンスドボックスの転送先宛先情報を修正する場合に参照すべき資料はどれですか？',ch:['サービスマニュアル','せいとんファクス管理マニュアル（P.60-66）転送先の宛先情報を修正する（アドバンスドボックス）','imageFORCE C3150Fの設置マニュアル','テクニカル問診シート'],ans:1,exp:'アドバンスドボックスの転送先宛先情報の修正は「せいとんファクス管理マニュアル（P.60-66）」を参照します。'},
+{sec:'sublog',items:'項番3',type:'HOW',q:'サブログを収集するための正しい基本手順はどれですか？',ch:['①ダウンロードモード→②USB接続→③ファイル回収','①現象の再現→②手動ログの保存→③レポート類の保存（出力）→④ダウンロードモードへの移行→⑤USBメモリ/SSTの接続→⑥ファイルの回収','①USB接続→②ダウンロードモード→③現象再現→④ファイル回収','①レポート保存→②ダウンロードモード→③USB接続→④ファイル回収'],ans:1,exp:'サブログ収集の正しい手順：①現象の再現→②手動ログの保存→③レポート類の保存（出力）→④ダウンロードモードへの移行→⑤USBメモリ/SST接続→⑥ファイルの回収の順です。なおサブログチェックシートも併せて記入します。'},
+{sec:'sublog',items:'項番3',type:'WRONG',q:'サブログ収集の手順と注意事項について誤っているものはどれですか？',ch:['現象を再現した直後に手動ログを保存することが重要','現象を再現した直後のログでなければ必要なログが上書きされ消失している可能性が高い','サブログチェックシートも併せて記入する','現象の再現前にダウンロードモードへ移行しておく必要がある'],ans:3,exp:'ダウンロードモードへの移行は「現象の再現→手動ログの保存→レポート類の保存」の後に行います。現象再現直後に手動ログを保存することが最重要で、遅れると必要なログが上書きされ消失する可能性が高くなります。'},
+{sec:'sublog',items:'項番25',type:'WHICH',q:'サービスサポートツール v5.1.0c の正しい活用方法はどれですか？',ch:['サービスサポートツールはMFPの遠隔修理に使用するツール','FAQ検索機能を活用してトラブル事例や技術情報を効率的に検索・参照する','サービスサポートツールは部品の在庫管理に使用するシステム','ユーザーが自分でトラブルを解決するためのツール'],ans:1,exp:'サービスサポートツール v5.1.0c（技術情報JU24008）は「FAQ検索機能」を持つ技術情報検索ツールです。'},
+{sec:'sublog',items:'項番37',type:'WHICH',q:'iR-ADVC3800/C3900シリーズの副走査方向・濃度ムラへの市場対応として最も適切なものはどれですか？',ch:['まず感光ドラムを交換してから濃度ムラ補正を実施する','①設定/登録＞調整/メンテナンス＞画質調整＞濃度ムラ補正を実施→②NGの場合はレーザースキャナー部を交換する','NGの場合は即座にITBユニットを交換する','副走査方向の濃度ムラは調整不可のため部品交換のみで対応する'],ans:1,exp:'iR-ADVC3800/C3900シリーズの副走査方向・濃度ムラへの対応：①濃度ムラ補正 実施→②NGの場合、レーザースキャナー部交換です。'},
+{sec:'sublog',items:'項番38',type:'CORRECT',q:'テクニカル問診シート活用（SN25015C）の目的として正しいものはどれですか？',ch:['修理費用の見積もりを効率化すること','CEがお客様との正確かつ詳細な問診を重ねて信頼関係を構築し、早期解決に向けた原因特定のサポートを実現すること','部品の在庫管理を自動化すること','定期メンテナンスのスケジュールを管理すること'],ans:1,exp:'テクニカル問診シートの目的：「CEがお客様との正確かつ詳細な問診を重ねることで、お客様との信頼関係を構築すること。また、早期解決に向けた原因特定のサポートを実現すること」'},
+{sec:'sublog',items:'項番38',type:'WRONG',q:'テクニカル問診シートの効果について誤っているものはどれですか？',ch:['トラブル内容を正確にとらえることができる','お客様との信頼関係を構築し、クレームを抑止できる','確認不足による品質部門への問合せ回数を削減できる','修理作業の工数を半減できる'],ans:3,exp:'テクニカル問診シートの効果は①トラブル内容を正確にとらえる②クレーム抑止③品質部門への問合せ回数削減の3つです。「修理作業工数の半減」は効果として記載されていません。'},
+{sec:'sublog',items:'項番34',type:'WHICH',q:'uniFLOWのTelnetログ取得について最も適切な説明はどれですか？',ch:['Telnetログ取得は不要でuniFLOWのログは自動収集される','Telnetログ取得ツール資料（P.8-10）の手順に従ってTelnetログを取得し、トラブル原因の調査に使用する','TelnetログはWindowsのイベントビューアーで確認できる','TelnetログはネットワークV管理者しか使用できない'],ans:1,exp:'uniFLOWのTelnetログ取得は「Telnetログ取得ツール資料（P.8-10）」の手順に従って実施し、トラブル原因の調査に活用します。'},
+{sec:'ocm',items:'項番42',type:'CORRECT',q:'オンラインコンディションモニターの概要として正しいものはどれですか？',ch:['オンラインコンディションモニターはMFPの印刷速度を監視するツール','デバイスの稼働状況を「ネットアイWebポータル」上に表示する機能で、顧客訪問前に各種情報を事前確認でき、修理やメンテナンス作業を効率的に行える','ユーザーが自分でMFPを管理するためのツール','MFPのファームウェアを自動更新する機能'],ans:1,exp:'オンラインコンディションモニターとは「デバイスの稼働状況をネットアイWebポータル上に表示する機能」です。顧客訪問前に各種情報を事前確認でき、必要なサービスマニュアルやパーツカタログの該当ページを直接参照できます。'},
+{sec:'ocm',items:'項番42',type:'WRONG',q:'オンラインコンディションモニターについて誤っているものはどれですか？',ch:['2025年10月30日に初回リリースされた','デバイスで発生している障害を把握し、修理やメンテナンスに必要な情報をWebポータル上に表示する機能','確認箇所機能はすべての接続方式のMFPで使用できる','Condition Monitor機能が搭載されている機種ではWebポータル上にCondition Monitorと同一の情報が表示される'],ans:2,exp:'確認箇所機能は「CCA接続機のみ」表示できます。eRDS接続機では使用できません。'},
+{sec:'ocm',items:'項番43',type:'CORRECT',q:'オンラインコンディションモニターの機能一覧（説明資料P.5）について正しいものはどれですか？',ch:['エラー機能では印刷スピードのみ確認できる','エラー・ジャム・確認箇所・画像トラブル時の対応・マニュアル検索の5つの機能を持ち、それぞれデバイスの状態把握や処置方法の確認が可能','画像トラブル時の対応機能はCCA接続機のみ使用できる','マニュアル検索機能では社外の技術情報も検索できる'],ans:1,exp:'オンラインコンディションモニターの機能：①エラー②ジャム③確認箇所（CCA接続機のみ）④画像トラブル時の対応⑤マニュアル検索（サービスマニュアル・パーツカタログ）の5機能です。'},
+{sec:'ocm',items:'項番43',type:'WRONG',q:'オンラインコンディションモニターの「確認箇所」機能について誤っているものはどれですか？',ch:['確認箇所はCCA接続機のみ表示できる','カセット給紙動作が対象に含まれる','光学ユニット汚れが対象に含まれる','確認箇所はeRDS接続機でも使用できる'],ans:3,exp:'確認箇所機能は「CCA接続機のみ」表示できます。eRDS接続機では使用できません。'},
+{sec:'service',items:'項番21',type:'WHICH',q:'MF656Cdwシリーズのバージョンアップ機能概要について最も重要な確認点はどれですか？',ch:['バージョンアップは自動で行われるため機能概要の確認は不要','バージョンアップで追加・変更された機能を正確に把握し、ユーザーへの適切な説明とサービス対応に活用する','バージョンアップ情報は機械側で自動通知されるため資料確認は不要','バージョンアップは軽微な修正のみでサービスエンジニアへの影響はない'],ans:1,exp:'MF656Cdwシリーズのバージョンアップ機能概要を確認し、追加・変更された機能を正確に把握することで適切なサービス対応が可能になります。'},
+{sec:'service',items:'項番26',type:'WRONG',q:'imageFORCE C5100F/6100シリーズとiR-ADV C5800F/6800シリーズの差分について誤っているものはどれですか？',ch:['差分資料（P.17,47,48）にiR-ADV C5800F/6800シリーズとの差分情報が記載されている','imageFORCE共通機能（P.11）で共通機能を確認できる','差分資料を確認することで新旧機種の違いを正確に把握できる','imageFORCE C5100F/6100シリーズはiR-ADV C5800F/6800シリーズと全く同じ仕様で差分はない'],ans:3,exp:'imageFORCE C5100F/6100シリーズにはiR-ADV C5800F/6800シリーズとの差分があります。差分資料（P.17,47,48）とimageFORCE共通機能（P.11）で内容を確認する必要があります。'},
+{sec:'service',items:'項番28',type:'WHICH',q:'PROシリーズファームウェアの「LFP PRO GP TZ TX TM TA用 Service Tool」使用方法説明書について最も適切な説明はどれですか？',ch:['Service Toolはエンジニアが使用するためのツールではない','LFP PRO用Service Toolの使用方法説明書（P.4-6）を参照して正しい操作手順でサービス作業を実施する','Service Toolの使用方法はすべてMFPの画面上で案内される','Service Toolは旧機種のみに対応し新機種では使用できない'],ans:1,exp:'PROシリーズファームウェアのサービス作業には「LFP PRO GP TZ TX TM TA用 Service Tool 使用方法説明書（P.4-6）」を参照して正しい操作手順で実施します。'},
+{sec:'service',items:'項番44-45',type:'CORRECT',q:'重要管理部品の管理で必要な3点として正しいものはどれですか？',ch:['製品価格・在庫数・廃棄方法','出庫先の把握・対象デバイス（部品を投入した本体機器）の把握・交換部品の回収','製造日・使用期限・保管場所','品番・メーカー・重量'],ans:1,exp:'重要管理部品は①出庫先の把握②対象デバイス（部品を投入した本体機器）の把握③交換部品の回収の3点を管理する必要があります。新運用（PT24019B）でも引き続き必要な管理です。'},
+{sec:'service',items:'項番44-45',type:'CORRECT',q:'「市場品質フォロー表」（PT25004B）について正しいものはどれですか？',ch:['市場品質フォロー表はキヤノン社内のみで参照できる情報で外部公開はされていない','「市場品質フォロー表」が公開され、通達の全文を確認して内容を把握することが重要','市場品質フォロー表はサービスエンジニアには関係のない情報','市場品質フォロー表は修理費用の計算に使用する'],ans:1,exp:'「市場品質フォロー表」公開に関するご案内（PT25004B）では、公開された市場品質フォロー表の内容を通達の全文を確認して把握することが重要です。'},
+];
+
+// 進捗管理
+let progress={done:[],correct:[],wrong:[]};
+function saveProgress(){localStorage.setItem&&localStorage.setItem('canon2026_prog',JSON.stringify(progress));}
+function loadProgress(){try{const d=localStorage.getItem&&localStorage.getItem('canon2026_prog');if(d)progress=JSON.parse(d);}catch(e){}}
+loadProgress();
+
+// ホーム初期化
+function initHome(){
+  const total=ALL_QUESTIONS.length;
+  const done=progress.done.length;
+  const correct=progress.correct.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('stat-total').textContent=total;
+  document.getElementById('stat-done').textContent=done;
+  document.getElementById('stat-correct').textContent=correct;
+  // セクショングリッド
+  const sg=document.getElementById('sec-grid-home');
+  sg.innerHTML=SECTIONS.map(s=>`
+    <div class="sec-item" onclick="startQuiz('${s.id}')">
+      <span class="sec-icon">${s.name.split(' ')[0]}</span>
+      <div class="sec-info">
+        <div class="sec-name">${s.name.substring(2)}</div>
+        <div class="sec-count">${s.count}問</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// 出題一覧
+function initItems(){
+  document.getElementById('item-list').innerHTML=ITEMS.map((item,i)=>`
+    <div class="item-row" onclick="startQuizByItem(${i+1})">
+      <div class="item-num">${i+1}</div>
+      <div class="item-text">${item.substring(item.indexOf(':')+2)}</div>
+      <div class="item-arrow">›</div>
+    </div>
+  `).join('');
+}
+
+// タブ切替
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  const tabs=['home','flashcard','quiz','items'];
+  const idx=tabs.indexOf(tab);
+  if(idx>=0)document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  if(tab==='home'){document.getElementById('s-home').classList.add('active');initHome();}
+  else if(tab==='flashcard'){document.getElementById('s-flashcard').classList.add('active');startFlashcard('all');}
+  else if(tab==='quiz'){document.getElementById('s-quiz').classList.add('active');startQuiz('all');}
+  else if(tab==='items'){document.getElementById('s-items').classList.add('active');initItems();}
+  else if(tab==='result'){document.getElementById('s-result').classList.add('active');}
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ===== フラッシュカード =====
+let fcCards=[],fcIdx=0,fcFlipped=false,fcOk=0,fcNg=0;
+
+function startFlashcard(sec){
+  fcCards=sec==='all'?[...ALL_QUESTIONS]:ALL_QUESTIONS.filter(q=>q.sec===sec);
+  for(let i=fcCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcCards[i],fcCards[j]]=[fcCards[j],fcCards[i]];}
+  fcIdx=0;fcFlipped=false;fcOk=0;fcNg=0;
+  document.getElementById('fc-mode-label').textContent=sec==='all'?'全問題（'+fcCards.length+'問）':sec;
+  showScreen('s-flashcard');
+  renderFC();
+}
+
+function renderFC(){
+  if(fcIdx>=fcCards.length){showFCResult();return;}
+  const d=fcCards[fcIdx];
+  const t=T[d.type];
+  document.getElementById('fc-pbar-fill').style.width=(fcIdx/fcCards.length*100)+'%';
+  document.getElementById('fc-count').textContent=`${fcIdx+1} / ${fcCards.length}`;
+  document.getElementById('fc-type-label').textContent=t.label;
+  document.getElementById('fc-question').textContent=d.q;
+  // 正解と解説を裏面に
+  const correctChoice=d.ch[d.ans];
+  document.getElementById('fc-answer').textContent='正解：'+correctChoice+'\n\n'+d.exp;
+  // リセット
+  const card=document.getElementById('fc-card');
+  card.classList.remove('flipped');
+  fcFlipped=false;
+  document.getElementById('fc-actions').style.display='none';
+  document.getElementById('fc-next-btn').style.display='none';
+}
+
+function flipCard(){
+  const card=document.getElementById('fc-card');
+  fcFlipped=!fcFlipped;
+  card.classList.toggle('flipped',fcFlipped);
+  if(fcFlipped){
+    document.getElementById('fc-actions').style.display='flex';
+  }
+}
+
+function fcJudge(ok){
+  if(ok)fcOk++;else fcNg++;
+  document.getElementById('fc-actions').style.display='none';
+  document.getElementById('fc-next-btn').style.display='inline-block';
+}
+
+function fcNext(){
+  fcIdx++;
+  renderFC();
+}
+
+function showFCResult(){
+  showScreen('s-result');
+  const pct=Math.round(fcOk/(fcOk+fcNg)*100)||0;
+  document.getElementById('r-trophy').textContent=pct>=80?'🎓':pct>=60?'📖':'💪';
+  document.getElementById('r-score').innerHTML=fcOk+'<span style="font-size:24px;color:#aaa">/'+(fcOk+fcNg)+'</span>';
+  document.getElementById('r-pct').textContent='暗記済み '+pct+'%';
+  document.getElementById('r-dots').innerHTML='';
+  document.getElementById('r-msg').textContent=pct===100?'🎉 全カード暗記完了！テストモードで確認しましょう。':pct>=80?'✅ よく覚えています！「まだ」のカードを重点的に復習しましょう。':'💪 繰り返し暗記カードを使って覚えていきましょう。';
+}
+
+// ===== クイズ =====
+let qs=[],cur=0,score=0,results=[],quizMode='all';
+
+function startQuiz(mode){
+  quizMode=mode;
+  if(mode==='all') qs=[...ALL_QUESTIONS];
+  else if(mode==='wrong') qs=ALL_QUESTIONS.filter((_,i)=>progress.wrong.includes(i));
+  else qs=ALL_QUESTIONS.filter(q=>q.sec===mode);
+  if(qs.length===0){showToast('該当問題がありません');return;}
+  for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];}
+  cur=0;score=0;results=[];
+  document.getElementById('q-mode-label').textContent=
+    mode==='all'?'全問題（'+qs.length+'問）':
+    mode==='wrong'?'苦手問題（'+qs.length+'問）':
+    qs.length+'問';
+  showScreen('s-quiz');
+  renderQ();
+}
+
+function startQuizByItem(itemNum){
+  const tag='項番'+itemNum;
+  qs=ALL_QUESTIONS.filter(q=>q.items.includes(tag)||q.items===tag);
+  if(qs.length===0){showToast('該当問題がありません');return;}
+  cur=0;score=0;results=[];
+  document.getElementById('q-mode-label').textContent='項番'+itemNum+'（'+qs.length+'問）';
+  showScreen('s-quiz');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn')[2].classList.add('active');
+  renderQ();
+}
+
+function renderQ(){
+  const d=qs[cur];const t=T[d.type];
+  document.getElementById('q-pbar').style.width=(cur/qs.length*100)+'%';
+  document.getElementById('qnum').textContent=`問題 ${cur+1} / ${qs.length}`;
+  document.getElementById('spill').textContent=`スコア: ${score}`;
+  document.getElementById('ptag').innerHTML=`<span class="q-type ${t.cls}">${t.label}</span><span class="item-tag">${d.items}</span>`;
+  document.getElementById('qtext').textContent=d.q;
+  document.getElementById('exp').style.display='none';
+  document.getElementById('btn-next').style.display='none';
+  document.getElementById('btn-back').disabled=(cur===0);
+  document.getElementById('btn-next').textContent=cur<qs.length-1?'次の問題 →':'結果を見る';
+  const labels=['A','B','C','D'];
+  document.getElementById('choices').innerHTML=d.ch.map((c,i)=>
+    `<button class="cb" id="cb${i}" onclick="sel(${i})"><span class="lbl">${labels[i]}</span><span>${c}</span></button>`
+  ).join('');
+  if(results[cur]!==undefined)restoreQ();
+}
+
+function restoreQ(){
+  const d=qs[cur];const chosen=results[cur];
+  d.ch.forEach((_,i)=>{
+    const b=document.getElementById('cb'+i);b.disabled=true;
+    if(i===d.ans)b.classList.add(chosen===d.ans?'correct':'reveal');
+    if(i===chosen&&chosen!==d.ans)b.classList.add('wrong');
+  });
+  document.getElementById('exp').innerHTML=d.exp;
+  document.getElementById('exp').style.display='block';
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function sel(i){
+  if(results[cur]!==undefined)return;
+  results[cur]=i;const d=qs[cur];
+  const globalIdx=ALL_QUESTIONS.indexOf(d);
+  if(i===d.ans){
+    score++;
+    if(!progress.correct.includes(globalIdx))progress.correct.push(globalIdx);
+    progress.wrong=progress.wrong.filter(x=>x!==globalIdx);
+  } else {
+    if(!progress.wrong.includes(globalIdx))progress.wrong.push(globalIdx);
+  }
+  if(!progress.done.includes(globalIdx))progress.done.push(globalIdx);
+  saveProgress();
+  document.getElementById('spill').textContent=`スコア: ${score}`;
+  d.ch.forEach((_,idx)=>{
+    const b=document.getElementById('cb'+idx);b.disabled=true;
+    if(idx===d.ans)b.classList.add(i===d.ans?'correct':'reveal');
+    if(idx===i&&i!==d.ans)b.classList.add('wrong');
+  });
+  document.getElementById('exp').innerHTML=d.exp;
+  document.getElementById('exp').style.display='block';
+  document.getElementById('btn-next').style.display='inline-block';
+}
+
+function nextQ(){cur++;if(cur>=qs.length){showResult();return;}renderQ();}
+function prev(){if(cur>0){cur--;renderQ();}}
+
+function showResult(){
+  showScreen('s-result');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  const pct=Math.round(score/qs.length*100);
+  const trophy=pct===100?'🏆':pct>=80?'🥇':pct>=60?'🥈':'📖';
+  const msg=pct===100?'🎉 全問正解！全国統一試験2026の出題範囲を完璧に習得しています。'
+    :pct>=80?'✅ 優秀です！間違えた問題の解説と出題項番を確認してテキストを見直しましょう。'
+    :pct>=60?'📖 もう少しです。苦手なセクションのテキストを重点的に復習してから再挑戦しましょう。'
+    :'💪 出題項番ごとにテキストを読み返してから再挑戦しましょう。苦手問題モードも活用してください。';
+  document.getElementById('r-trophy').textContent=trophy;
+  document.getElementById('r-score').innerHTML=`${score}<span style="font-size:24px;color:#aaa">/${qs.length}</span>`;
+  document.getElementById('r-pct').textContent=`正解率 ${pct}%`;
+  document.getElementById('r-dots').innerHTML=results.map((r,i)=>`<div class="dot ${r===qs[i].ans?'ok':'ng'}"></div>`).join('');
+  document.getElementById('r-msg').textContent=msg;
+}
+
+function restart(){startQuiz(quizMode);}
+
+function downloadApp(){
+  const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='CANON_全国統一試験2026_eラーニング.html';
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+function shareApp(){
+  const url=window.location.href;
+  if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>showToast('✅ URLをコピーしました'));}
+  else{const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('✅ URLをコピーしました');}
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+initHome();
+</script>
+
+
+</body></html>
